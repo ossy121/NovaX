@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="NovaX - Premium products crafted for your lifestyle">
+    <meta name="theme-color" content="#7c3aed">
+    <title>NovaX - Premium Product Store</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loader" class="loader" aria-hidden="true">
+        <div class="loader-content">
+            <svg class="loader-logo" viewBox="0 0 120 120" fill="none">
+                <circle cx="60" cy="60" r="50" stroke="currentColor" stroke-width="3" stroke-dasharray="314" stroke-dashoffset="314">
+                    <animate attributeName="stroke-dashoffset" from="314" to="0" dur="1.5s" repeatCount="indefinite" />
+                </circle>
+                <text x="60" y="72" text-anchor="middle" font-size="48" font-weight="bold" fill="currentColor">NX</text>
+            </svg>
+            <p class="loader-text">Loading NovaX...</p>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <header id="header" class="header" role="banner">
+        <nav class="container nav" aria-label="Main navigation">
+            <a href="#home" class="logo" aria-label="NovaX Home">
+                <span class="logo-icon" aria-hidden="true">
+                    <img src="novax logo.jpeg" alt="NovaX Logo" class="logo-image">
+                </span>
+                <span class="logo-text">NovaX</span>
+            </a>
+
+            <button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Toggle menu">
+                <span class="hamburger" aria-hidden="true"></span>
+            </button>
+
+            <ul id="nav-menu" class="nav-links" role="menubar">
+                <li role="none"><a href="#home" class="nav-link" role="menuitem">Home</a></li>
+                <li role="none"><a href="#products" class="nav-link" role="menuitem">Products</a></li>
+                <li role="none"><a href="#features" class="nav-link" role="menuitem">Features</a></li>
+                <li role="none"><a href="#about" class="nav-link" role="menuitem">About</a></li>
+                <li role="none"><a href="#contact" class="nav-link" role="menuitem">Contact</a></li>
+                <li role="none">
+                    <button class="nav-cart" aria-label="Shopping cart (0 items)" id="cart-trigger">
+                        <span class="nav-cart-wrapper">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <circle cx="9" cy="21" r="1"/>
+                                <circle cx="20" cy="21" r="1"/>
+                                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+                            </svg>
+                            <span class="cart-count" aria-live="polite">0</span>
+                        </span>
+                        <span class="nav-cart-label">Cart</span>
+                    </button>
+                </li>
+                <li role="none">
+                    <button class="order-history-btn" id="header-order-history" aria-label="View order history">
+                        <span>Order History</span>
+                    </button>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <main id="main">
+        <section id="home" class="hero" aria-labelledby="hero-title">
+            <div class="hero-bg" aria-hidden="true">
+                <div class="gradient-orb orb-1"></div>
+                <div class="gradient-orb orb-2"></div>
+                <div class="gradient-orb orb-3"></div>
+                <canvas id="hero-canvas" class="hero-canvas"></canvas>
+            </div>
+
+            <div class="container hero-content">
+                <div class="hero-badge" aria-hidden="true">
+                    <span class="badge-dot"></span>
+                    <span>New Collection 2026</span>
+                </div>
+
+                <h1 id="hero-title" class="hero-title">
+                    <span class="title-line">Premium Products</span>
+                    <span class="title-line title-accent">Crafted for You</span>
+                </h1>
+
+                <p class="hero-description">
+                    Discover handpicked quality products that elevate your lifestyle.
+                    Every item tells a story of craftsmanship and innovation.
+                </p>
+
+                <div class="hero-actions">
+                    <a href="#products" class="btn btn-primary">
+                        <span>Shop Collection</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <path d="M5 12h14M12 5l7 7-7 7"/>
+                        </svg>
+                    </a>
+                    <a href="#about" class="btn btn-secondary">
+                        <span>Our Story</span>
+                    </a>
+                </div>
+
+                <div class="hero-stats" aria-label="Company statistics">
+                    <div class="stat">
+                        <span class="stat-number" data-target="500">0</span>
+                        <span class="stat-label">Products</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number" data-target="50">0</span>
+                        <span class="stat-label">Countries</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number" data-target="98">0</span>
+                        <span class="stat-label">% Satisfaction</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number" data-target="24">0</span>
+                        <span class="stat-label">/7 Support</span>
+                    </div>
+                </div>
+
+                <div class="hero-scroll" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 5v14M19 12l-7 7-7-7"/>
+                    </svg>
+                    <span>Scroll to Explore</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Products Section -->
+        <section id="products" class="section products-section" aria-labelledby="products-title">
+            <div class="container">
+                <header class="section-header">
+                    <span class="section-tag">Our Collection</span>
+                    <h2 id="products-title" class="section-title">Featured Products</h2>
+                    <p class="section-description">Curated selection of premium quality items</p>
+                </header>
+
+                <div class="products-toolbar">
+                    <div class="filter-group" role="group" aria-label="Filter products">
+                        <button class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
+                        <button class="filter-btn" data-filter="premium" aria-pressed="false">Premium</button>
+                        <button class="filter-btn" data-filter="standard" aria-pressed="false">Standard</button>
+                        <button class="filter-btn" data-filter="budget" aria-pressed="false">Budget</button>
+                    </div>
+
+                    <div class="sort-group">
+                        <label for="sort-select" class="visually-hidden">Sort products</label>
+                        <select id="sort-select" class="sort-select">
+                            <option value="featured">Featured</option>
+                            <option value="price-low">Price: Low to High</option>
+                            <option value="price-high">Price: High to Low</option>
+                            <option value="newest">Newest</option>
+                            <option value="rating">Top Rated</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="products-grid" class="products-grid" role="list">
+                    <!-- Products will be rendered by JavaScript -->
+                </div>
+
+                <div class="products-load-more">
+                    <button class="btn btn-outline" id="load-more-btn">
+                        <span>Load More Products</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <path d="M12 5v14M19 12l-7 7-7-7"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section id="features" class="section features-section" aria-labelledby="features-title">
+            <div class="container">
+                <header class="section-header">
+                    <span class="section-tag">Why NovaX</span>
+                    <h2 id="features-title" class="section-title">Experience the Difference</h2>
+                    <p class="section-description">We go beyond ordinary to deliver extraordinary</p>
+                </header>
+
+                <div class="features-grid">
+                    <article class="feature-card" data-aos="fade-up">
+                        <div class="feature-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                            </svg>
+                        </div>
+                        <h3 class="feature-title">Secure Shopping</h3>
+                        <p class="feature-description">End-to-end encryption and secure payment processing for peace of mind</p>
+                    </article>
+
+                    <article class="feature-card" data-aos="fade-up" data-aos-delay="100">
+                        <div class="feature-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <path d="M5 12h14M12 5l7 7-7 7"/>
+                            </svg>
+                        </div>
+                        <h3 class="feature-title">Fast Delivery</h3>
+                        <p class="feature-description">Express shipping worldwide with real-time tracking on every order</p>
+                    </article>
+
+                    <article class="feature-card" data-aos="fade-up" data-aos-delay="200">
+                        <div class="feature-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <path d="M21 12V7H5v5M16 17l5 5M21 12l-5 5"/>
+                            </svg>
+                        </div>
+                        <h3 class="feature-title">Easy Returns</h3>
+                        <p class="feature-description">30-day hassle-free returns with full refund guarantee</p>
+                    </article>
+
+                    <article class="feature-card" data-aos="fade-up" data-aos-delay="300">
+                        <div class="feature-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <circle cx="12" cy="12" r="10"/>
+                                <path d="M12 6v6l4 2"/>
+                            </svg>
+                        </div>
+                        <h3 class="feature-title">24/7 Support</h3>
+                        <p class="feature-description">Round-the-clock customer service via chat, email, and phone</p>
+                    </article>
+
+                    <article class="feature-card" data-aos="fade-up" data-aos-delay="400">
+                        <div class="feature-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                            </svg>
+                        </div>
+                        <h3 class="feature-title">Premium Quality</h3>
+                        <p class="feature-description">Hand-selected materials and rigorous quality checks on every product</p>
+                    </article>
+
+                    <article class="feature-card" data-aos="fade-up" data-aos-delay="500">
+                        <div class="feature-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                            </svg>
+                        </div>
+                        <h3 class="feature-title">Gift Ready</h3>
+                        <p class="feature-description">Beautiful packaging and personalized gift messages available</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="section about-section" aria-labelledby="about-title">
+            <div class="container">
+                <div class="about-content">
+                    <div class="about-visual" aria-hidden="true">
+                        <div class="about-image-wrapper">
+                            <div class="about-image" style="background: linear-gradient(135deg, #7c3aed 0%, #ec4899 100%);"></div>
+                            <div class="about-badge floating-badge">
+                                <span class="badge-number">Since 2020</span>
+                            </div>
+                            <div class="about-stats-mini">
+                                <div class="mini-stat">
+                                    <strong>10K+</strong>
+                                    <span>Happy Customers</span>
+                                </div>
+                                <div class="mini-stat">
+                                    <strong>500+</strong>
+                                    <span>Products</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="about-text">
+                        <header class="section-header section-header-left">
+                            <span class="section-tag">Our Story</span>
+                            <h2 id="about-title" class="section-title">Redefining Quality Since 2020</h2>
+                        </header>
+
+                        <div class="about-paragraphs">
+                            <p class="lead">NovaX was born from a simple belief: everyone deserves access to exceptional products without compromise.</p>
+                            <p>We started as a small team of designers and engineers who were frustrated by the lack of transparency in the market. So we built something different — a platform where quality speaks louder than marketing, where every product is vetted, and where your satisfaction is our only metric.</p>
+                            <p>Today, we serve customers across 50+ countries, but our mission remains unchanged: deliver products that make you say "wow" every time you use them.</p>
+                        </div>
+
+                        <div class="about-values">
+                            <div class="value">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                                <span>Transparency</span>
+                            </div>
+                            <div class="value">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                                <span>Integrity</span>
+                            </div>
+                            <div class="value">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                                <span>Excellence</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section id="testimonials" class="section testimonials-section" aria-labelledby="testimonials-title">
+            <div class="container">
+                <header class="section-header">
+                    <span class="section-tag">Customer Love</span>
+                    <h2 id="testimonials-title" class="section-title">What Our Customers Say</h2>
+                </header>
+
+                <div class="testimonials-slider" role="region" aria-label="Customer testimonials">
+                    <div class="testimonials-track">
+                        <article class="testimonial-card">
+                            <div class="testimonial-rating" aria-label="5 out of 5 stars">
+                                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            </div>
+                            <p class="testimonial-text">"Absolutely blown away by the quality and attention to detail. The Premium Collection exceeded every expectation. Fast shipping, beautiful packaging — NovaX has earned a customer for life."</p>
+                            <div class="testimonial-author">
+                                <div class="author-avatar" style="background: linear-gradient(135deg, #7c3aed, #ec4899);" aria-hidden="true">SC</div>
+                                <div class="author-info">
+                                    <strong>Sarah Chen</strong>
+                                    <span>San Francisco, CA</span>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="testimonial-card">
+                            <div class="testimonial-rating" aria-label="5 out of 5 stars">
+                                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            </div>
+                            <p class="testimonial-text">"The customer service is unmatched. Had a minor issue with my order and they resolved it within hours, plus sent a complimentary gift. This is how every company should treat their customers."</p>
+                            <div class="testimonial-author">
+                                <div class="author-avatar" style="background: linear-gradient(135deg, #059669, #10b981);" aria-hidden="true">MR</div>
+                                <div class="author-info">
+                                    <strong>Marcus Rodriguez</strong>
+                                    <span>Miami, FL</span>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="testimonial-card">
+                            <div class="testimonial-rating" aria-label="5 out of 5 stars">
+                                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            </div>
+                            <p class="testimonial-text">"Been ordering from NovaX for two years now. The Standard line is incredible value — better quality than most 'premium' brands I've tried. Consistency is what keeps me coming back."</p>
+                            <div class="testimonial-author">
+                                <div class="author-avatar" style="background: linear-gradient(135deg, #f59e0b, #f97316);" aria-hidden="true">YK</div>
+                                <div class="author-info">
+                                    <strong>Yuki Tanaka</strong>
+                                    <span>Tokyo, Japan</span>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+
+                    <div class="slider-controls" aria-label="Testimonial navigation">
+                        <button class="slider-btn prev" aria-label="Previous testimonial">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+                        </button>
+                        <div class="slider-dots" role="tablist" aria-label="Testimonial indicators"></div>
+                        <button class="slider-btn next" aria-label="Next testimonial">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Newsletter Section -->
+        <section id="newsletter" class="section newsletter-section" aria-labelledby="newsletter-title">
+            <div class="container">
+                <div class="newsletter-card">
+                    <div class="newsletter-content">
+                        <header class="section-header section-header-left">
+                            <span class="section-tag">Stay Updated</span>
+                            <h2 id="newsletter-title" class="section-title">Join the NovaX Community</h2>
+                            <p class="section-description">Get early access to new collections, exclusive offers, and insider content</p>
+                        </header>
+                        <form id="newsletter-form" class="newsletter-form" novalidate>
+                            <div class="form-group">
+                                <label for="newsletter-email" class="visually-hidden">Email address</label>
+                                <input type="email" id="newsletter-email" name="email" placeholder="Enter your email" required autocomplete="email" aria-describedby="newsletter-help">
+                                <span id="newsletter-help" class="form-help">We respect your privacy. Unsubscribe anytime.</span>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-large">
+                                <span>Subscribe</span>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                            </button>
+                        </form>
+                        <p class="newsletter-trust">Join 25,000+ subscribers • No spam • Unsubscribe anytime</p>
+                    </div>
+                    <div class="newsletter-visual" aria-hidden="true">
+                        <div class="floating-elements">
+                            <div class="float-item float-1">📦</div>
+                            <div class="float-item float-2">✨</div>
+                            <div class="float-item float-3">🚀</div>
+                            <div class="float-item float-4">💎</div>
+                            <div class="float-item float-5">🎁</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="section contact-section" aria-labelledby="contact-title">
+            <div class="container">
+                <header class="section-header">
+                    <span class="section-tag">Get in Touch</span>
+                    <h2 id="contact-title" class="section-title">We'd Love to Hear From You</h2>
+                    <p class="section-description">Have questions? Our team is here to help.</p>
+                </header>
+
+                <div class="contact-grid">
+                    <div class="contact-info">
+                        <div class="contact-method">
+                            <div class="method-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                            </div>
+                            <div class="method-details">
+                                <h3>Email Us</h3>
+                                <a href="mailto:hello@novax.com">hello@novax.com</a>
+                                <span>Response within 24 hours</span>
+                            </div>
+                        </div>
+
+                        <div class="contact-method">
+                            <div class="method-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                            </div>
+                            <div class="method-details">
+                                <h3>Call Us</h3>
+                                <a href="tel:+18005550199">+1 (800) 555-0199</a>
+                                <span>Mon-Fri 9AM-6PM EST</span>
+                            </div>
+                        </div>
+
+                        <div class="contact-method">
+                            <div class="method-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                            </div>
+                            <div class="method-details">
+                                <h3>Visit Us</h3>
+                                <address>123 Innovation Drive<br>San Francisco, CA 94105</address>
+                                <span>By appointment only</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <form id="contact-form" class="contact-form" novalidate>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="contact-name">Full Name <span class="required" aria-hidden="true">*</span></label>
+                                <input type="text" id="contact-name" name="name" required autocomplete="name">
+                            </div>
+                            <div class="form-group">
+                                <label for="contact-email">Email <span class="required" aria-hidden="true">*</span></label>
+                                <input type="email" id="contact-email" name="email" required autocomplete="email">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="contact-phone">Phone</label>
+                                <input type="tel" id="contact-phone" name="phone" autocomplete="tel">
+                            </div>
+                            <div class="form-group">
+                                <label for="contact-subject">Subject</label>
+                                <select id="contact-subject" name="subject">
+                                    <option value="">Select a topic</option>
+                                    <option value="general">General Inquiry</option>
+                                    <option value="order">Order Support</option>
+                                    <option value="returns">Returns & Exchanges</option>
+                                    <option value="wholesale">Wholesale Partnership</option>
+                                    <option value="press">Press & Media</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="contact-message">Message <span class="required" aria-hidden="true">*</span></label>
+                            <textarea id="contact-message" name="message" rows="5" required placeholder="Tell us how we can help..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full">
+                            <span>Send Message</span>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer id="footer" class="footer" role="contentinfo">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#home" class="logo" aria-label="NovaX Home">
+                        <span class="logo-icon" aria-hidden="true">
+                            <svg viewBox="0 0 40 40" fill="none">
+                                <rect width="40" height="40" rx="8" fill="currentColor"/>
+                                <path d="M12 20L18 26L28 14" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </span>
+                        <span class="logo-text">NovaX</span>
+                    </a>
+                    <p class="footer-tagline">Premium products crafted for your lifestyle. Quality you can trust, style you'll love.</p>
+                    <div class="social-links" role="list" aria-label="Social media links">
+                        <a href="#" class="social-link" aria-label="Follow us on Twitter" role="listitem">
+                            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg>
+                        </a>
+                        <a href="#" class="social-link" aria-label="Follow us on Instagram" role="listitem">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                        </a>
+                        <a href="#" class="social-link" aria-label="Follow us on LinkedIn" role="listitem">
+                            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+                        </a>
+                        <a href="#" class="social-link" aria-label="Follow us on YouTube" role="listitem">
+                            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 7.695 0 12 0 12s0 4.305.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 16.305 24 12 24 12s0-4.305-.502-5.814z"/><path d="M10.03 15.578v-5.156l6.272 2.578-6.272 2.578z"/></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <nav class="footer-nav" aria-label="Footer navigation">
+                    <div class="footer-column">
+                        <h4>Shop</h4>
+                        <ul>
+                            <li><a href="#products">All Products</a></li>
+                            <li><a href="#products">New Arrivals</a></li>
+                            <li><a href="#products">Best Sellers</a></li>
+                            <li><a href="#products">Gift Cards</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Support</h4>
+                        <ul>
+                            <li><a href="#contact">Contact Us</a></li>
+                            <li><a href="#">FAQs</a></li>
+                            <li><a href="#">Shipping Info</a></li>
+                            <li><a href="#">Returns</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Company</h4>
+                        <ul>
+                            <li><a href="#about">About Us</a></li>
+                            <li><a href="#">Careers</a></li>
+                            <li><a href="#">Press</a></li>
+                            <li><a href="#">Sustainability</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Legal</h4>
+                        <ul>
+                            <li><a href="#">Privacy Policy</a></li>
+                            <li><a href="#">Terms of Service</a></li>
+                            <li><a href="#">Cookie Policy</a></li>
+                            <li><a href="#">Accessibility</a></li>
+                        </ul>
+                    </div>
+                </nav>
+            </div>
+
+            <div class="footer-bottom">
+                <p class="copyright">&copy; 2026 NovaX. All rights reserved.</p>
+                <div class="footer-badges">
+                    <span class="badge secure">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                        Secure Checkout
+                    </span>
+                    <span class="badge shipping">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                        Free Shipping $50+
+                    </span>
+                    <span class="badge returns">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12V7H5v5M16 17l5 5M21 12l-5 5"/></svg>
+                        30-Day Returns
+                    </span>
+                    <span class="badge support">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                        24/7 Support
+                    </span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Sidebar -->
+    <aside id="cart-sidebar" class="cart-sidebar" aria-label="Shopping cart" role="dialog" aria-modal="true">
+        <div class="cart-backdrop" aria-hidden="true"></div>
+        <div class="cart-panel">
+            <header class="cart-header">
+                <h3>Your Cart</h3>
+                <button class="cart-close" aria-label="Close cart">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+            </header>
+            <div class="cart-items" role="list" aria-label="Cart items"></div>
+            <footer class="cart-footer">
+                <div class="cart-summary">
+                    <span>Subtotal</span>
+                    <span class="cart-subtotal">0.000 د.ج</span>
+                </div>
+                <div class="cart-summary">
+                    <span>Shipping</span>
+                    <span class="cart-shipping">Calculated at checkout</span>
+                </div>
+                <div class="cart-summary total">
+                    <span>Total</span>
+                    <span class="cart-total">0.000 د.ج</span>
+                </div>
+                <button class="btn btn-primary btn-full cart-checkout" disabled data-google-auth="true">
+                    <span class="checkout-content">Proceed to Checkout</span>
+                    <span class="google-auth-loader" style="display: none;">
+                        <svg viewBox="0 0 24 24" style="width: 18px; height: 18px;"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3" fill="none" stroke-dasharray="30" stroke-dashoffset="30"></circle></svg>
+                    </span>
+                </button>
+                <p class="cart-empty">Your cart is empty. <a href="#products">Start shopping</a></p>
+            </footer>
+        </div>
+    </aside>
+
+    <!-- Checkout Modal -->
+    <div id="checkout-modal" class="checkout-modal" role="dialog" aria-modal="true" aria-labelledby="checkout-title">
+        <div class="checkout-backdrop" aria-hidden="true"></div>
+        <div class="checkout-panel">
+            <header class="checkout-header">
+                <div class="checkout-header-left">
+                    <button class="checkout-close" aria-label="Close checkout">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                    </button>
+                    <h2 id="checkout-title">Checkout</h2>
+                </div>
+                <button class="order-history-btn" id="order-history-trigger" aria-label="View order history">
+                    <span>Order History</span>
+                </button>
+            </header>
+            <div class="checkout-content">
+                <!-- Google Auth Section -->
+                <section class="checkout-section google-auth-section">
+                    <h3>Login Required</h3>
+                    <p class="section-description">To complete your order, please sign in with Google.</p>
+                    <button id="google-auth-btn" class="btn btn-primary btn-large">
+                        <span>
+                            <svg viewBox="0 0 24 24" style="width: 20px; height: 20px; margin-right: 8px; fill: currentColor;"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.05 3.31v2.77h3.37c1.57-1.45 2.22-3.31 2.22-5.34z"></path><path d="M12 23c1.66 0 3.08-1.13 3.61-2.67H12v-3.9c-.3.02-.61.04-.92.04-1.29 0-2.38-.85-2.78-2.03H5.02V7.5h4.98V5.5H1.75V7.5h3.37c.46 1.25 1.67 2.2 2.96 2.2.49 0 .96-.04 1.42-.12V7.5h4.83v4.26H12z"></path><path d="M5.02 14.5c.65-.52 1.53-1.01 2.59-1.01.92 0 1.7.3 2.33.78v3.55H5.02v-3.32zM12 12.5c.95 0 1.8-.3 2.43-.83l5.84 3.79c-.67.51-1.51.9-2.43.9-3.32 0-5.84-2.52-5.84-5.83h3.84z" fill="currentColor"></path></svg>Sign in with Google</span>
+                    </button>
+                </section>
+
+                <!-- Order Summary -->
+                <section class="checkout-section order-summary-section" style="display: none;">
+                    <h3>Order Summary</h3>
+                    <div class="order-details">
+                        <div class="order-subtotal">
+                            <span>Subtotal</span>
+                            <span id="order-subtotal">0.000 د.ج</span>
+                        </div>
+                        <div class="order-shipping">
+                            <span>Shipping</span>
+                            <span id="order-shipping">5.000 د.ج</span>
+                        </div>
+                        <div class="order-total">
+                            <span>Total</span>
+                            <span id="order-total">0.000 د.ج</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Payment Methods -->
+                <section class="checkout-section payment-section">
+                    <h3>Payment Method</h3>
+                    <div class="payment-options">
+                        <label class="payment-option">
+                            <input type="radio" name="payment-method" value="credit-card" checked>
+                            <span class="payment-icon">💳</span>
+                            <span>Credit Card</span>
+                        </label>
+                        <label class="payment-option">
+                            <input type="radio" name="payment-method" value="bank-transfer">
+                            <span class="payment-icon">🏦</span>
+                            <span>Bank Transfer</span>
+                        </label>
+                        <label class="payment-option">
+                            <input type="radio" name="payment-method" value="cash-delivery">
+                            <span class="payment-icon">💰</span>
+                            <span>Cash on Delivery</span>
+                        </label>
+                    </div>
+                </section>
+
+                <!-- Order Form -->
+                <section class="checkout-section order-form-section">
+                    <h3>Delivery Information</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="delivery-name">Full Name *</label>
+                            <input type="text" id="delivery-name" required placeholder="John Doe">
+                        </div>
+                        <div class="form-group">
+                            <label for="delivery-address">Address *</label>
+                            <input type="text" id="delivery-address" required placeholder="123 Main Street">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="delivery-city">City *</label>
+                            <input type="text" id="delivery-city" required placeholder="Amman">
+                        </div>
+                        <div class="form-group">
+                            <label for="delivery-phone">Phone *</label>
+                            <input type="tel" id="delivery-phone" required placeholder="+962 7 123 4567">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="delivery-notes">Delivery Notes (Optional)</label>
+                        <textarea id="delivery-notes" placeholder="Apartment number, floor, etc."></textarea>
+                    </div>
+                </section>
+
+                <!-- Action Buttons -->
+                <div class="checkout-actions">
+                    <button id="complete-order-btn" class="btn btn-primary btn-large">
+                        <span>Complete Order</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order History Modal -->
+    <div id="order-history-modal" class="checkout-modal" role="dialog" aria-modal="true" aria-labelledby="order-history-title">
+        <div class="checkout-backdrop" aria-hidden="true"></div>
+        <div class="checkout-panel">
+            <header class="checkout-header">
+                <h2 id="order-history-title">Order History</h2>
+                <button class="checkout-close" aria-label="Close order history">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+            </header>
+            <div class="checkout-content" id="order-history-content">
+                <!-- Order history will be rendered here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="toast-container" aria-live="polite" aria-label="Notifications"></div>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>

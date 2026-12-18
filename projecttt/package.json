@@ -1,0 +1,19 @@
+{
+  "name": "novax-website",
+  "version": "1.0.0",
+  "description": "NovaX Product Store - A modern e-commerce website",
+  "scripts": {
+    "dev": "npx http-server",
+    "start": "npx http-server",
+    "deploy": "vercel",
+    "preview": "vercel dev"
+  },
+  "keywords": [
+    "ecommerce",
+    "website",
+    "vercel"
+  ],
+  "author": "Claude Code",
+  "license": "MIT",
+  "devDependencies": {}
+}

@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ar-JO" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="NovaX Admin Dashboard - Manage Products">
+    <title>NovaX Admin Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>">
+    <style>
+        .admin-container {
+            display: flex;
+            min-height: 100vh;
+            background: var(--color-bg);
+        }
+        .admin-sidebar {
+            width: 280px;
+            background: var(--color-bg-elevated);
+            border-right: 1px solid var(--color-border);
+            padding: var(--space-6);
+            gap: var(--space-4);
+        }
+        .admin-nav {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-2);
+        }
+        .admin-nav-link {
+            display: flex;
+            align-items: center;
+            gap: var(--space-3);
+            padding: var(--space-3);
+            color: var(--color-text);
+            text-decoration: none;
+            border-radius: var(--radius-md);
+            transition: all var(--transition-base);
+        }
+        .admin-nav-link:hover {
+            background: var(--color-primary-light);
+            color: var(--color-primary);
+        }
+        .admin-nav-link.active {
+            background: var(--gradient-primary);
+            color: var(--color-text-inverse);
+        }
+        .admin-main {
+            flex: 1;
+            padding: var(--space-8);
+            overflow-y: auto;
+        }
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--space-8);
+        }
+        .admin-title {
+            font-size: var(--text-3xl);
+            font-weight: 700;
+            color: var(--color-text);
+        }
+        .btn-add {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-2);
+            padding: var(--space-3) var(--space-6);
+            background: var(--gradient-primary);
+            color: var(--color-text-inverse);
+            border: none;
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition-base);
+        }
+        .btn-add:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: var(--space-6);
+        }
+        .product-card {
+            background: var(--color-bg-card);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            transition: all var(--transition-base);
+        }
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+        .product-image {
+            width: 100%;
+            height: 200px;
+            background: var(--gradient-hero);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            color: var(--color-primary);
+        }
+        .product-info {
+            padding: var(--space-4);
+        }
+        .product-title {
+            font-size: var(--text-lg);
+            font-weight: 600;
+            margin-bottom: var(--space-2);
+        }
+        .product-actions {
+            display: flex;
+            gap: var(--space-2);
+            margin-top: var(--space-3);
+        }
+        .modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: var(--z-modal-backdrop);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity var(--transition-base);
+        }
+        .modal.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+        .modal-panel {
+            background: var(--color-bg-card);
+            border-radius: var(--radius-xl);
+            max-width: 500px;
+            width: 90%;
+            padding: var(--space-6);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        .modal-title {
+            font-size: var(--text-2xl);
+            font-weight: 700;
+            margin-bottom: var(--space-6);
+        }
+        .form-group {
+            margin-bottom: var(--space-4);
+        }
+        .form-label {
+            display: block;
+            font-size: var(--text-sm);
+            font-weight: 600;
+            color: var(--color-text);
+            margin-bottom: var(--space-2);
+        }
+        .form-input {
+            width: 100%;
+            padding: var(--space-3);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-md);
+            font-size: var(--text-base);
+            background: var(--color-bg-elevated);
+            color: var(--color-text);
+        }
+        .form-input:focus {
+            outline: 2px solid var(--color-primary);
+            outline-offset: 2px;
+        }
+        .modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: var(--space-3);
+            margin-top: var(--space-6);
+        }
+        .btn-secondary {
+            padding: var(--space-3) var(--space-6);
+            background: var(--color-bg-muted);
+            color: var(--color-text);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition-base);
+        }
+        .btn-secondary:hover {
+            background: var(--color-bg-elevated);
+        }
+        .btn-primary {
+            padding: var(--space-3) var(--space-6);
+            background: var(--gradient-primary);
+            color: var(--color-text-inverse);
+            border: none;
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition-base);
+        }
+        .product-badge {
+            display: inline-block;
+            padding: var(--space-1) var(--space-3);
+            font-size: var(--text-xs);
+            font-weight: 600;
+            border-radius: var(--radius-full);
+            margin-bottom: var(--space-2);
+        }
+        .badge-premium { background: var(--gradient-secondary); color: var(--color-text-inverse); }
+        .badge-standard { background: var(--color-primary-light); color: var(--color-primary); }
+        .badge-budget { background: var(--color-accent); color: var(--color-text); }
+    </style>
+</head>
+<body>
+    <div id="loader" class="loader" aria-hidden="true">
+        <div class="loader-content">
+            <img src="novax logo.jpeg" alt="NovaX Logo" class="logo-image" style="width: 80px; height: 80px; border-radius: 16px;">
+            <p class="loader-text">Loading Admin Dashboard...</p>
+        </div>
+    </div>
+
+    <div class="admin-container">
+        <aside class="admin-sidebar">
+            <a href="#" class="admin-logo" style="display: flex; align-items: center; gap: var(--space-3); font-size: var(--text-2xl); font-weight: 700; font-family: var(--font-display); margin-bottom: var(--space-6); color: var(--color-text); text-decoration: none;">
+                <span class="logo-icon" style="width: 40px; height: 40px;">
+                    <img src="novax logo.jpeg" alt="NovaX Logo" class="logo-image" style="width: 40px; height: 40px;">
+                </span>
+                <span>NovaX Admin</span>
+            </a>
+            <nav class="admin-nav">
+                <a href="#" class="admin-nav-link active">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><path d="M3 9h18"/><path d="M9 21v-12"/></svg>
+                    <span>Products</span>
+                </a>
+                <a href="#" class="admin-nav-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M12 18h.01"/><path d="M9 9h1v-1h1v-1h-1v1h1v1h-1v1z"/></svg>
+                    <span>Orders</span>
+                </a>
+                <a href="#" class="admin-nav-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7,10 12,15 17,10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    <span>Customers</span>
+                </a>
+                <a href="#" class="admin-nav-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9 12a3 3 0 0 1 6 0v3"/><path d="M8 8h8v8H8z"/></svg>
+                    <span>Analytics</span>
+                </a>
+                <a href="#" class="admin-nav-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 15v-4l-2-2"/><path d="M12 9v2"/><path d="M9 12h6"/></svg>
+                    <span>Settings</span>
+                </a>
+            </nav>
+        </aside>
+
+        <main class="admin-main">
+            <header class="admin-header">
+                <h1 class="admin-title">Products Management</h1>
+                <div style="display: flex; align-items: center; gap: var(--space-3);">
+                    <button class="btn-add" id="add-product-btn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
+                        Add Product
+                    </button>
+                    <button class="btn-secondary" id="logout-btn" style="padding: var(--space-2) var(--space-4);">
+                        Logout
+                    </button>
+                </div>
+            </header>
+
+            <section id="products-section">
+                <div class="products-grid" id="products-grid">
+                    <!-- Products will be loaded dynamically -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Add Product Modal -->
+    <div class="modal" id="add-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-panel">
+            <h2 id="modal-title" class="modal-title">Add New Product</h2>
+            <form id="product-form">
+                <div class="form-group">
+                    <label class="form-label">Product Name</label>
+                    <input type="text" class="form-input" id="product-name" placeholder="Enter product name" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Category</label>
+                    <select class="form-input" id="product-category">
+                        <option value="premium">Premium</option>
+                        <option value="standard">Standard</option>
+                        <option value="budget">Budget</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Price (د.أ)</label>
+                    <input type="number" class="form-input" id="product-price" placeholder="0.00" step="0.01" min="0" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Rating (1-5)</label>
+                    <input type="number" class="form-input" id="product-rating" placeholder="4.5" step="0.1" min="1" max="5" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Description</label>
+                    <textarea class="form-input" id="product-description" rows="4" placeholder="Product description..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Image URL</label>
+                    <input type="url" class="form-input" id="product-image" placeholder="https://example.com/image.jpg">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">In Stock</label>
+                    <select class="form-input" id="product-stock">
+                        <option value="true">In Stock</option>
+                        <option value="false">Out of Stock</option>
+                    </select>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" id="cancel-btn">Cancel</button>
+                    <button type="submit" class="btn-primary">Save Product</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>
